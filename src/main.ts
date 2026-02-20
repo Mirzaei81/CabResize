@@ -3,9 +3,8 @@ import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
 import Stats from 'three/addons/libs/stats.module.js'
-import { GUI, GUIController } from 'dat.gui'
+import { GUI } from 'dat.gui'
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { instance } from 'three/src/nodes/TSL.js';
 
 
 const scene = new THREE.Scene()
@@ -69,11 +68,9 @@ const helper = new THREE.DirectionalLightHelper(light)
 scene.add(helper)
 
 const up = new THREE.Vector3(0, 1, 0)
-const down = new THREE.Vector3().copy(up).multiplyScalar(-1)
 const right = new THREE.Vector3(0, 1, 0)
 const left = new THREE.Vector3().copy(right).multiplyScalar(-1)
 const front = new THREE.Vector3(0, 1, 0)
-const back = new THREE.Vector3().copy(front).multiplyScalar(-1)
 
 const orbitControls = new OrbitControls(camera, renderer.domElement)
 
@@ -181,9 +178,6 @@ for (var box of cabinet) {
 }
 
 
-
-
-const material = new THREE.MeshPhongMaterial({ color: "white", })
 const fbxLoader = new FBXLoader();
 const bases = await fbxLoader.loadAsync("assets/CabBase.fbx")
 const hingeBase = await fbxLoader.loadAsync("assets/Cupboard_Hinge.fbx")
